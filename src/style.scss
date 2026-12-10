@@ -15,6 +15,7 @@
     padding: 7px 12px;
     z-index: 99;
     cursor: pointer;
+    touch-action: none;
 
     &.uiMsg {
         background-color: var(--back);

@@ -15,6 +15,8 @@ export async function uiMsg(data: string, opts: FD_uiMsg__opts = {}) {
 		className: "uiMsg",
 	};
 	if (opts.onClick) msgOpts.onClick = opts.onClick;
+	if (opts.swipeToDismiss !== undefined)
+		msgOpts.swipeToDismiss = opts.swipeToDismiss;
 
 	await uiMessage(data, msgOpts);
 }
