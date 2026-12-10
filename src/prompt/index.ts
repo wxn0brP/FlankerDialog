@@ -1,40 +1,29 @@
-import { promptDiv } from "../vars";
+import { openDialog } from "./dialog";
 
-export function prompt(text: string, defaultValue = ""): Promise<string> {
-	return new Promise(resolve => {
-		function end() {
-			resolve(input.value);
-			div.fadeOut();
-			setTimeout(() => {
-				div.remove();
-			}, 2000);
-		}
+export function prompt(
+	text: string,
+	defaultValue = "",
+): Promise<string | null> {
+	return openDialog<string | null>(
+		{
+			text,
+			escapeValue: null,
+		},
+		({ body, actions, close }) => {
+			const input = document.createElement("input");
+			input.type = "text";
+			input.value = defaultValue;
+			input.addEventListener("keydown", e => {
+				if (e.key === "Enter") close(input.value);
+			});
+			body.appendChild(input);
 
-		const div = document.createElement("div");
-		div.style.opacity = "0";
-		div.classList.add("prompt");
-		div.innerHTML = "<p>" + text + "</p>";
+			const btn = document.createElement("button");
+			btn.innerHTML = "OK";
+			btn.addEventListener("click", () => close(input.value));
+			actions.appendChild(btn);
 
-		const input = document.createElement("input");
-		input.type = "text";
-		input.value = defaultValue;
-		input.addEventListener("keydown", e => {
-			if (e.key === "Enter") end();
-		});
-		div.appendChild(input);
-		setTimeout(() => {
-			input.focus();
-		}, 100);
-
-		const actions = document.createElement("div");
-		actions.classList.add("fd-prompt__actions");
-		const btn = document.createElement("button");
-		btn.innerHTML = "OK";
-		actions.appendChild(btn);
-		div.appendChild(actions);
-		btn.addEventListener("click", end);
-
-		promptDiv.appendChild(div);
-		div.fadeIn();
-	});
+			return input;
+		},
+	);
 }

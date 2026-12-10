@@ -1,6 +1,6 @@
 import { delay } from "@wxn0brp/flanker-ui/utils";
 import { FD_uiMessage__opts } from "../types";
-import { uiMessagesDiv } from "../vars";
+import { getMessagesDiv } from "../vars";
 
 const SWIPE_THRESHOLD = 30;
 
@@ -15,18 +15,22 @@ export async function uiMessage(
 	};
 	const div = document.createElement("div");
 	div.innerHTML = message;
+	div.setAttribute("role", "status");
 
 	div.style.top = `-${div.offsetHeight + 20}px`;
 	if (opts.className) div.classList.add(opts.className);
 	if (opts.backgroundColor) div.style.backgroundColor = opts.backgroundColor;
 
 	const padding = 10;
-	const topPosition = calculateTopPosition();
+	div.dataset.fdTop = String(10 + calculateTopPosition());
 
 	function calculateTopPosition() {
 		let top = 0;
-		for (const child of uiMessagesDiv.children)
-			top += (child as HTMLDivElement).offsetHeight + padding;
+		for (const child of getMessagesDiv().children) {
+			const childE = child as HTMLDivElement;
+			if (childE.classList.contains("fd-message-closing")) continue;
+			top += childE.offsetHeight + padding;
+		}
 		return top;
 	}
 
@@ -36,14 +40,28 @@ export async function uiMessage(
 	async function end() {
 		if (ended) return;
 		ended = true;
+		div.classList.add("fd-message-closing");
 		div.style.top = `-${div.offsetHeight + 20}px`;
 
-		await delay(700);
-		for (const child of uiMessagesDiv.children) {
+		let below = false;
+		for (const child of getMessagesDiv().children) {
 			const childE = child as HTMLDivElement;
-			const currentTop = parseInt(childE.style.top.replace("px", ""));
-			childE.style.top = `${currentTop - padding - div.offsetHeight}px`;
+			if (childE === div) {
+				below = true;
+				continue;
+			}
+			if (!below || childE.classList.contains("fd-message-closing")) continue;
+			const stored = childE.dataset.fdTop;
+			const currentTop =
+				stored !== undefined
+					? parseInt(stored)
+					: parseInt(childE.style.top.replace("px", ""));
+			const nextTop = currentTop - padding - div.offsetHeight;
+			childE.dataset.fdTop = String(nextTop);
+			childE.style.top = `${nextTop}px`;
 		}
+
+		await delay(700);
 		div.remove();
 	}
 
@@ -61,8 +79,6 @@ export async function uiMessage(
 		let dx = 0;
 		let dy = 0;
 		let active = false;
-
-		div.style.touchAction = "none";
 
 		function reset() {
 			div.style.transition = "";
@@ -135,9 +151,9 @@ export async function uiMessage(
 		div.addEventListener("touchcancel", () => finishSwipe(false));
 	}
 
-	uiMessagesDiv.appendChild(div);
+	getMessagesDiv().appendChild(div);
 	await delay(100);
-	div.style.top = `${10 + topPosition}px`;
+	div.style.top = `${div.dataset.fdTop}px`;
 
 	await delay(opts.displayTime - 700);
 	if (ended) return;

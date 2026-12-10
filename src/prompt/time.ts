@@ -1,48 +1,51 @@
-import { promptDiv } from "../vars";
+import { openDialog } from "./dialog";
+
+export type TimeInputType = "time" | "date" | "datetime" | "datetime-local";
+export type ResolvedTimeType = Exclude<TimeInputType, "datetime">;
+
+function resolveType(type: TimeInputType): ResolvedTimeType {
+	return type === "datetime" ? "datetime-local" : type;
+}
+
+function formatValue(ms: number, type: ResolvedTimeType) {
+	const date = new Date(ms);
+	if (type === "date") return date.toISOString().slice(0, 10);
+	if (type === "time") return date.toISOString().slice(11, 16);
+	const offset = date.getTimezoneOffset() * 60_000;
+	return new Date(ms - offset).toISOString().slice(0, 16);
+}
 
 export function timePrompt(
 	text: string,
-	inputType: "time" | "date" | "datetime" | "datetime-local" = "datetime-local",
+	inputType: TimeInputType = "datetime-local",
 	min?: number,
 	max?: number,
-): Promise<string> {
-	return new Promise(resolve => {
-		function end() {
-			resolve(input.value);
-			div.fadeOut();
-			setTimeout(() => {
-				div.remove();
-			}, 2000);
-		}
+): Promise<string | null> {
+	const type = resolveType(inputType);
 
-		const div = document.createElement("div");
-		div.style.opacity = "0";
-		div.classList.add("prompt");
-		div.innerHTML = "<p>" + text + "</p>";
+	return openDialog<string | null>(
+		{
+			text,
+			escapeValue: null,
+		},
+		({ body, actions, close }) => {
+			const input = document.createElement("input");
+			input.type = type;
+			if (type === "time") input.value = "00:00";
+			if (min !== undefined) input.min = formatValue(min, type);
+			if (max !== undefined) input.max = formatValue(max, type);
 
-		const input = document.createElement("input");
-		input.type = inputType;
-		input.value = "00:00";
-		if (min) input.min = new Date(min).toISOString();
-		if (max) input.max = new Date(max).toISOString();
+			input.addEventListener("keydown", e => {
+				if (e.key === "Enter") close(input.value);
+			});
+			body.appendChild(input);
 
-		input.addEventListener("keydown", e => {
-			if (e.key === "Enter") end();
-		});
-		div.appendChild(input);
-		setTimeout(() => {
-			input.focus();
-		}, 100);
+			const btn = document.createElement("button");
+			btn.innerHTML = "OK";
+			btn.addEventListener("click", () => close(input.value));
+			actions.appendChild(btn);
 
-		const actions = document.createElement("div");
-		actions.classList.add("fd-prompt__actions");
-		const btn = document.createElement("button");
-		btn.innerHTML = "OK";
-		actions.appendChild(btn);
-		div.appendChild(actions);
-		btn.addEventListener("click", end);
-
-		promptDiv.appendChild(div);
-		div.fadeIn();
-	});
+			return input;
+		},
+	);
 }

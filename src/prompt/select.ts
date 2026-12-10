@@ -1,58 +1,49 @@
 import { FD_selectPromptCategory } from "../types";
-import { promptDiv } from "../vars";
+import { openDialog } from "./dialog";
 
 export function selectPrompt<T>(
 	text: string,
-	options: string[],
-	optionsValues = [],
+	options: string[] = [],
+	optionsValues: string[] = [],
 	categories: FD_selectPromptCategory<T>[] = [],
-): Promise<string | T> {
-	return new Promise(resolve => {
-		function end() {
-			resolve(select.value);
-			div.fadeOut();
-			setTimeout(() => {
-				div.remove();
-			}, 2000);
-		}
-
-		const div = document.createElement("div");
-		div.style.opacity = "0";
-		div.classList.add("prompt");
-		div.innerHTML = "<p>" + text + "</p>";
-		const select = document.createElement("select");
-		for (let i = 0; i < categories.length; i++) {
-			const category = categories[i];
-			const selectElement = document.createElement("optgroup");
-			selectElement.label = category.name;
-			for (let j = 0; j < category.options.length; j++) {
-				const optionElement = document.createElement("option");
-				optionElement.value =
-					(category.options[j] as string) || (category.options[j] as string);
-				optionElement.innerHTML = category.options[j] as string;
-				selectElement.appendChild(optionElement);
+): Promise<string | T | null> {
+	return openDialog<string | T | null>(
+		{
+			text,
+			escapeValue: null,
+		},
+		({ body, actions, close }) => {
+			const select = document.createElement("select");
+			for (const category of categories) {
+				const group = document.createElement("optgroup");
+				group.label = category.name;
+				for (const option of category.options) {
+					const optionElement = document.createElement("option");
+					optionElement.value = String(option);
+					optionElement.innerHTML = String(option);
+					group.appendChild(optionElement);
+				}
+				select.appendChild(group);
 			}
-			select.appendChild(selectElement);
-		}
-		for (let i = 0; i < options.length; i++) {
-			const optionElement = document.createElement("option");
-			optionElement.value = optionsValues[i] || options[i];
-			optionElement.innerHTML = options[i];
-			select.appendChild(optionElement);
-		}
-		select.querySelector("option").selected = true;
+			for (let i = 0; i < options.length; i++) {
+				const optionElement = document.createElement("option");
+				optionElement.value = optionsValues[i] ?? options[i];
+				optionElement.innerHTML = options[i];
+				select.appendChild(optionElement);
+			}
+			select.querySelector("option")?.setAttribute("selected", "");
 
-		div.appendChild(select);
+			select.addEventListener("keydown", e => {
+				if (e.key === "Enter") close(select.value);
+			});
+			body.appendChild(select);
 
-		const actions = document.createElement("div");
-		actions.classList.add("fd-prompt__actions");
-		const btn = document.createElement("button");
-		btn.innerHTML = "OK";
-		actions.appendChild(btn);
-		div.appendChild(actions);
-		btn.addEventListener("click", end);
+			const btn = document.createElement("button");
+			btn.innerHTML = "OK";
+			btn.addEventListener("click", () => close(select.value));
+			actions.appendChild(btn);
 
-		promptDiv.appendChild(div);
-		div.fadeIn();
-	});
+			return select;
+		},
+	);
 }

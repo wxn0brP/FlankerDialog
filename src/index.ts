@@ -1,9 +1,10 @@
 import "@wxn0brp/flanker-ui/html";
 
-import { confirmDialog } from "./confirm";
-import { uiMsgT } from "./lang";
+import { confirm, confirmDialog } from "./confirm";
+import { setLangFunc, uiMsgT } from "./lang";
 import { uiMsg } from "./msg";
 import { uiMessage } from "./msg/message";
+import { prompt } from "./prompt";
 import { selectPrompt } from "./prompt/select";
 import { timePrompt } from "./prompt/time";
 
@@ -11,6 +12,7 @@ import { timePrompt } from "./prompt/time";
 	uiMessage,
 	uiMsg,
 	uiMsgT,
+	setLangFunc,
 	confirm,
 	confirmDialog,
 	prompt,
@@ -25,5 +27,6 @@ export * from "./msg/message";
 export * from "./prompt/index";
 export * from "./prompt/select";
 export * from "./prompt/time";
+export { timePrompt as promptTime } from "./prompt/time";
 export * from "./types";
 export * from "./vars";

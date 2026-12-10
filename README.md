@@ -13,6 +13,7 @@ A lightweight TypeScript library for creating UI dialogs and messages with anima
 - **Animations**: Smooth fade-in/fade-out animations for dialogs and messages
 - **Global Access**: Functions available via global `window.FD` object
 - **Enhanced Localization**: Improved localization with proper $ escaping support
+- **Accessibility**: Dialog roles, focus trap, keyboard cancellation and focus restore
 
 ## Installation
 
@@ -22,7 +23,7 @@ npm install @wxn0brp/flanker-dialog
 
 ## Dependencies
 
-This package has a peer dependency on `@wxn0brp/flanker-ui` version >=0.4.3, which must be installed separately:
+This package has a peer dependency on `@wxn0brp/flanker-ui`, which must be installed separately:
 
 ```bash
 npm install @wxn0brp/flanker-ui
@@ -105,8 +106,10 @@ Get text input from the user:
 import { prompt } from '@wxn0brp/flanker-dialog';
 
 const response = await prompt("What's your name?", "Default value");
-console.log(response); // Logs the user's input
+console.log(response); // Logs the user's input, or null when Escape was pressed
 ```
+
+Every dialog uses `role="dialog"`, is labelled by its own title, traps Tab inside itself and restores focus to the previously focused element when it closes. Escape cancels with `null` for `prompt`, `selectPrompt` and `promptTime`, and with `false` for confirmations. When several dialogs are open at once, only the topmost one reacts to keyboard input and they are slightly offset so each is visible.
 
 ### Confirmation Dialog
 
@@ -160,7 +163,6 @@ await confirmDialog("Continue?", { className: "my-dialog" });
 | `className` | none | Extra class added to the dialog box |
 
 Escape always resolves `false`. The destructive color uses `--fd-danger` on `#FD-prompt` and can be overridden in CSS.
-```
 
 ### Selection Prompt
 
@@ -214,7 +216,11 @@ All functions are also available via the global `window.FD` object:
 window.FD.uiMessage("Hello from global!");
 const response = await window.FD.prompt("Enter text:");
 const confirmed = await window.FD.confirm("Continue?");
+window.FD.setLangFunc(myTranslator);
+const remove = await window.FD.confirmDialog("Delete?", { danger: true });
 ```
+
+The `#FD-message` and `#FD-prompt` containers are created automatically if they are missing, so the library also works when its script runs before the page markup is parsed.
 
 ## Styling
 
