@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.5](https://github.com/wxn0brP/FlankerDialog/compare/v0.1.4...v0.1.5) (2026-12-10)
+
+
+### Features
+
+* confirmDialog ([936a388](https://github.com/wxn0brP/FlankerDialog/commit/936a3887798838ed74d88d6979756022ea65c566))
+* improve ([b3e4f4a](https://github.com/wxn0brP/FlankerDialog/commit/b3e4f4a05540d9ddd5c8fbc0e8e9f0e6e982fc6b))
+* improve style ([0766648](https://github.com/wxn0brP/FlankerDialog/commit/076664829ed8ccf91b9154e94a8adc4cded5730e))
+* swipe to dismiss ([923acab](https://github.com/wxn0brP/FlankerDialog/commit/923acab3f0acebbe01bd512f55956375648115a6))
+
 ### [0.1.4](https://github.com/wxn0brP/FlankerDialog/compare/v0.1.3...v0.1.4) (2026-11-27)
 
 ### [0.1.3](https://github.com/wxn0brP/FlankerDialog/compare/v0.1.2...v0.1.3) (2026-10-18)
