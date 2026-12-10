@@ -12,6 +12,14 @@ export interface FD_uiMsg__opts {
 	swipeToDismiss?: boolean;
 }
 
+export interface FD_confirmDialog__opts {
+	yesText?: string;
+	noText?: string;
+	yesSelected?: boolean;
+	danger?: boolean;
+	className?: string;
+}
+
 export interface FD_selectPromptCategory<T> {
 	name: string;
 	options: T[];

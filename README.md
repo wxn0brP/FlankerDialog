@@ -126,6 +126,42 @@ if (result) {
 const result = await confirm("Delete item?", "Yes, Delete", "Keep Item");
 ```
 
+### Configurable Confirm Dialog
+
+`confirmDialog` takes the message and an options object.
+
+```typescript
+import { confirmDialog } from '@wxn0brp/flanker-dialog';
+
+// Colors and labels for a destructive action
+const remove = await confirmDialog("Delete this file?", {
+    yesText: "Delete",
+    noText: "Keep",
+    danger: true,
+});
+
+// Make "Cancel" the focused, emphasized button
+const result = await confirmDialog("Leave without saving?", {
+    yesText: "Leave",
+    noText: "Stay",
+    yesSelected: false,
+});
+
+// Extra class on the dialog box for custom styling
+await confirmDialog("Continue?", { className: "my-dialog" });
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `yesText` | `OK` | Confirm button label |
+| `noText` | `Cancel` | Cancel button label |
+| `yesSelected` | `!danger` | Which button is focused on open and triggered by Enter. Defaults to `true`, but to `false` when `danger` is set, so the safe cancel button is selected |
+| `danger` | `false` | Style the confirm button in red for destructive actions |
+| `className` | none | Extra class added to the dialog box |
+
+Escape always resolves `false`. The destructive color uses `--fd-danger` on `#FD-prompt` and can be overridden in CSS.
+```
+
 ### Selection Prompt
 
 Allow users to select from options:

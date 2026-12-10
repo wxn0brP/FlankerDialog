@@ -1,5 +1,6 @@
 import "@wxn0brp/flanker-ui/html";
 
+import { confirmDialog } from "./confirm";
 import { uiMsgT } from "./lang";
 import { uiMsg } from "./msg";
 import { uiMessage } from "./msg/message";
@@ -11,6 +12,7 @@ import { timePrompt } from "./prompt/time";
 	uiMsg,
 	uiMsgT,
 	confirm,
+	confirmDialog,
 	prompt,
 	selectPrompt,
 	promptTime: timePrompt,

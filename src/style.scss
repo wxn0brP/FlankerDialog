@@ -31,6 +31,8 @@
 }
 
 #FD-prompt {
+    --fd-danger: 239, 68, 68;
+
     text-align: left;
 
     &>div {
@@ -126,6 +128,20 @@
         &:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 2px;
+        }
+
+        &.fd-prompt__danger {
+            border-color: rgba(var(--fd-danger), .85);
+            background-color: rgba(var(--fd-danger), .16);
+
+            &:hover {
+                border-color: rgb(var(--fd-danger));
+                background-color: rgba(var(--fd-danger), .3);
+            }
+
+            &:focus-visible {
+                outline-color: rgb(var(--fd-danger));
+            }
         }
     }
 }
