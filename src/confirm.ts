@@ -19,11 +19,10 @@ export function confirm(
 		const div = document.createElement("div");
 		div.style.opacity = "0";
 		div.classList.add("prompt");
-		div.innerHTML = "<p>" + text + "<p><br />";
+		div.innerHTML = "<p>" + text + "</p>";
 
 		const flex = document.createElement("div");
-		flex.style.display = "flex";
-		flex.style.justifyContent = "space-evenly";
+		flex.classList.add("fd-prompt__actions");
 
 		const reject = document.createElement("button");
 		reject.innerHTML = noText || "Cancel";
@@ -31,6 +30,7 @@ export function confirm(
 		flex.appendChild(reject);
 
 		const accept = document.createElement("button");
+		accept.classList.add("fd-prompt__primary");
 		accept.innerHTML = yesText || "OK";
 		accept.addEventListener("click", end(true));
 		flex.appendChild(accept);

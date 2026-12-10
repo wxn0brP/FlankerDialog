@@ -31,35 +31,56 @@
 }
 
 #FD-prompt {
-    text-align: center;
+    text-align: left;
 
     &>div {
         position: fixed;
-        min-width: 200px;
-        max-width: 70%;
         top: 50%;
         left: 50%;
-        border-radius: 1rem;
-        padding: 12px;
         transform: translate(-50%, -50%);
+        width: min(26rem, calc(100vw - 2rem));
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+        box-sizing: border-box;
+        padding: 1.5rem;
+        border: 1px solid color-mix(in srgb, var(--txt) 16%, var(--back));
+        border-radius: 1rem;
+        background-color: var(--back);
+        box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, .45);
         z-index: 99;
-        border: 2px solid var(--accent);
-        backdrop-filter: blur(4px);
     }
 
     p {
-        font-size: 1.2rem;
+        margin: 0 0 1.25rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--txt);
     }
 
     input,
-    button,
     select {
-        border-radius: 1rem;
-        padding: 7px 12px;
-        border: 2px solid var(--accent);
-        background-color: var(--back);
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        box-sizing: border-box;
+        padding: 0 .75rem;
+        border: 1px solid color-mix(in srgb, var(--txt) 50%, var(--back));
+        border-radius: .625rem;
+        background-color: rgba(var(--accentRGB), .08);
         color: var(--txt);
-        margin-top: 5px;
+        font: inherit;
+        transition: border-color .2s ease, background-color .2s ease;
+
+        &:hover {
+            border-color: var(--accent);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-color: var(--accent);
+        }
     }
 
     option {
@@ -67,12 +88,50 @@
         color: var(--txt);
     }
 
+    .fd-prompt__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: .5rem;
+        margin-top: 1.25rem;
+    }
+
     button {
-        transition: background-color 0.3s;
+        min-height: 2.75rem;
+        min-width: 5rem;
+        padding: 0 1rem;
+        border: 1px solid color-mix(in srgb, var(--txt) 50%, var(--back));
+        border-radius: .625rem;
+        background-color: rgba(var(--accentRGB), .12);
+        color: var(--txt);
+        font: inherit;
+        font-weight: 600;
         cursor: pointer;
+        transition: background-color .2s ease, border-color .2s ease, transform .1s ease;
+
+        &.fd-prompt__primary {
+            background-color: rgba(var(--accentRGB), .22);
+            border-color: var(--accent);
+        }
 
         &:hover {
-            background-color: rgba(var(--accentRGB), 0.5);
+            background-color: rgba(var(--accentRGB), .28);
+            border-color: var(--accent);
         }
+
+        &:active {
+            transform: translateY(1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    #FD-prompt>div {
+        padding: 1.25rem;
     }
 }

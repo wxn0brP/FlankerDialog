@@ -19,7 +19,7 @@ export function selectPrompt<T>(
 		const div = document.createElement("div");
 		div.style.opacity = "0";
 		div.classList.add("prompt");
-		div.innerHTML = "<p>" + text + "<p><br />";
+		div.innerHTML = "<p>" + text + "</p>";
 		const select = document.createElement("select");
 		for (let i = 0; i < categories.length; i++) {
 			const category = categories[i];
@@ -43,11 +43,13 @@ export function selectPrompt<T>(
 		select.querySelector("option").selected = true;
 
 		div.appendChild(select);
-		div.appendChild(document.createElement("br"));
 
+		const actions = document.createElement("div");
+		actions.classList.add("fd-prompt__actions");
 		const btn = document.createElement("button");
 		btn.innerHTML = "OK";
-		div.appendChild(btn);
+		actions.appendChild(btn);
+		div.appendChild(actions);
 		btn.addEventListener("click", end);
 
 		promptDiv.appendChild(div);

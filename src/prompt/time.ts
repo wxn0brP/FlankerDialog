@@ -18,7 +18,7 @@ export function timePrompt(
 		const div = document.createElement("div");
 		div.style.opacity = "0";
 		div.classList.add("prompt");
-		div.innerHTML = "<p>" + text + "<p><br />";
+		div.innerHTML = "<p>" + text + "</p>";
 
 		const input = document.createElement("input");
 		input.type = inputType;
@@ -34,11 +34,12 @@ export function timePrompt(
 			input.focus();
 		}, 100);
 
-		div.appendChild(document.createElement("br"));
-
+		const actions = document.createElement("div");
+		actions.classList.add("fd-prompt__actions");
 		const btn = document.createElement("button");
 		btn.innerHTML = "OK";
-		div.appendChild(btn);
+		actions.appendChild(btn);
+		div.appendChild(actions);
 		btn.addEventListener("click", end);
 
 		promptDiv.appendChild(div);
